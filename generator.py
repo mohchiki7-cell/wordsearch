@@ -52,3 +52,52 @@ class WordSearchEngine:
             quote = f"{base_quote} ({counter})"
         self.used_quotes.add(quote)
         return quote
+
+
+def get_grid_size_by_difficulty(index):
+    if index < 30:
+        return 10   # Easy
+    elif index < 70:
+        return 12   # Medium
+    elif index < 110:
+        return 14   # Hard
+    else:
+        return 16   # Very Hard
+
+
+def generate_book(total_puzzles=130):
+    engine = WordSearchEngine()
+    book = []
+
+    base_words = [
+        "CALM","FOCUS","BALANCE","STRENGTH","PEACE","ENERGY","GROWTH","HOPE",
+        "WISDOM","CLARITY","PATIENCE","COURAGE","MINDFUL","INSPIRE","REFRESH",
+        "BREATHE","STILLNESS","FLOW","AWARENESS","RESILIENCE","SERENITY",
+        "CONFIDENCE","DISCIPLINE","VISION","HARMONY","INTENT","GRATITUDE"
+    ]
+
+    base_quote = "Progress begins with a single focused moment"
+
+    for i in range(total_puzzles):
+        difficulty_grid = get_grid_size_by_difficulty(i)
+
+        title = engine.generate_title(f"Puzzle {i+1}")
+        words = engine.generate_word_list(base_words, size=12)
+        grid = engine.generate_grid(difficulty_grid)
+        quote = engine.generate_quote(base_quote)
+
+        book.append({
+            "id": i + 1,
+            "title": title,
+            "grid_size": difficulty_grid,
+            "grid": grid,
+            "words": words,
+            "quote": quote
+        })
+
+    return book
+
+
+if name == "main":
+    puzzles = generate_book()
+    print(f"Generated {len(puzzles)} unique puzzles successfully.")
